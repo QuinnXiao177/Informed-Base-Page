@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informing the Base Policy with Manipulator State for Coordinated Quadrupedal Loco-Manipulation</title>
+  <meta name="description" content="How a five-dimensional arm signal and a graded manipulability reward improve quadrupedal loco-manipulation. Watch real-world and simulation trials and explore the reported results.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="media/clips.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M6 2.5h8L19.5 8v12A1.5 1.5 0 0 1 18 21.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5Z"/><path d="M13.5 3v5.5H19M8.5 13h7m-7 4h5"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 6h8v8c0 4-2.6 6-7 6v-3.2c2.8 0 3.4-1.3 3.4-3H3zm11 0h8v8c0 4-2.6 6-7 6v-3.2c2.8 0 3.4-1.3 3.4-3H14z"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6.5 6H18v11.5"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" stroke-width="2.5" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></symbol>
+</svg>
+<header>
+  <div class="bar wrap">
+    <a class="brand" href="#overview"><img src="assets/mark.svg" width="44" height="38" alt=""><span data-zh="感知机械臂的底盘策略">Informed Base</span></a>
+    <nav id="nav">
+      <a href="#overview" aria-current="location" data-zh="概览">Overview</a>
+      <a href="#demos" data-zh="演示">Demos</a>
+      <a href="#method" data-zh="方法">Method</a>
+      <a href="#results" data-zh="结果">Results</a>
+    </nav>
+    <div class="tools">
+      <button id="language"><svg><use href="#globe"/></svg><span data-zh="English">中文</span></button>
+      <button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+<section id="overview">
+  <div class="intro wrap">
+    <div class="meta"><strong data-zh="arXiv（预印本平台）">arXiv</strong><i></i><span data-zh="2026 年 12 月">December 2026</span></div>
+    <h1><span data-zh="将机械臂状态引入底盘策略">Informing the Base Policy</span> <br><span data-zh="实现">with</span> <em data-zh="四足机器人全身协调">Manipulator State</em>
+    <small data-zh="让底盘根据夹爪与目标的距离和机械臂的灵活性调整步伐">for Coordinated Quadrupedal Loco-Manipulation</small></h1>
+    <div class="actions">
+      <a class="btn primary" href="https://arxiv.org/pdf/2612.16279" target="_blank" rel="noopener"><svg><use href="#paper"/></svg><span data-zh="论文全文">Paper</span><svg class="small"><use href="#external"/></svg></a>
+      <a class="btn" href="https://github.com/QuinnXiao177/Arm-Aware-Base-Policy" target="_blank" rel="noopener"><svg><use href="#code"/></svg><span data-zh="代码">Code</span><svg class="small"><use href="#external"/></svg></a>
+      <button class="btn" data-open="citeDialog"><svg><use href="#quote"/></svg><span data-zh="引用">BibTeX</span></button>
+    </div>
+  </div>
+</section>
+<section id="demos" class="wrap" aria-label="Demonstrations">
+  <div class="stage" id="stage">
+    <video id="movie" playsinline muted preload="none" poster="media/real-2.jpg" src="media/real-2.mp4" controls></video>
+    <div class="overlay">
+      <div class="badge"><b></b><span id="scene">Real World</span><i></i><span id="platform">B2 + Z1</span></div>
+      <div class="arrows"><button id="prev" aria-label="Previous"><svg><use href="#left"/></svg></button><button id="next" aria-label="Next"><svg><use href="#right"/></svg></button></div>
+      <button id="centralPlay" aria-label="Play"><svg><use href="#play"/></svg></button>
+      <div class="controls">
+        <button id="toggle" aria-label="Play"><svg><use href="#play"/></svg></button>
+        <span id="time"></span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+        <button id="speed">1×</button>
+        <button id="full" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="galleryRow">
+    <div class="tabs groups">
+      <button data-group="real" aria-pressed="true"><span data-zh="实机">Real World</span> <small>5</small></button>
+      <button data-group="b1" aria-pressed="false"><span data-zh="B1 仿真">B1 Simulation</span> <small>15</small></button>
+      <button data-group="b2" aria-pressed="false"><span data-zh="B2 仿真">B2 Simulation</span> <small>11</small></button>
+    </div>
+    <span id="count" aria-live="polite"></span>
+  </div>
+  <div id="rail"></div>
+  <p class="note" data-zh="仿真中的 B1 与 B2 底盘分别训练，均搭载 Z1 机械臂。实机演示使用 B2 平台。">Both quadrupeds carry a Z1 arm. The B1 and B2 policies were trained separately in simulation. Hardware trials use the B2.</p>
+</section>
+<section class="block wrap" id="method">
+  <div class="eyebrow" data-zh="方法">Method</div>
+  <h2 data-zh="底盘如何知道何时该向前一步？">When should the base step in?</h2>
+  <p class="lead" data-zh="当移动目标逼近机械臂的工作空间边界时，底盘向前一步就可能让夹爪够到目标。我们让底盘感知夹爪还差多远，以及机械臂当前有多灵活，同时保留原有的高层控制接口和逆运动学控制器。">As a moving object reaches the edge of the arm’s workspace, a step forward can bring it back within reach. We give the base two pieces of information about the arm and keep the high-level command interface and inverse-kinematics controller intact.</p>
+  <div class="columns">
+    <article><h3 data-zh="DCPC（需求与能力策略条件化）">DCPC · Arm feedback</h3><p data-zh="每秒 50 次，底盘接收一个五维信号，包括夹爪到目标的三维位移、位移长度和机械臂可操作度。策略结合最近 10 步的观测决定如何迈步。">At 50 Hz, the base receives five numbers. Three describe the displacement to the gripper’s target, one gives its length, and one measures arm manipulability. The policy uses the last ten observations to choose its next action.</p></article>
+    <article><h3 data-zh="GRMS（分级相对可操作度奖励塑形）">GRMS · Training reward</h3><p data-zh="训练时将可操作度与初始化时固定的参考值比较。相对值低于 0.20 时开始惩罚，低于 0.10 时惩罚加重。部署时只需保留五维反馈。">During training, the policy pays a penalty when manipulability drops below 20% of a fixed initial reference. The penalty rises more steeply below 10%. At deployment, the base uses the arm signal alone alongside its usual observations.</p></article>
+  </div>
+  <figure><a href="assets/architecture.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/architecture.png" width="2012" height="720" alt="Control architecture with DCPC feedback and training-only GRMS"></a>
+    <figcaption data-zh="论文图 2 · 青色表示机械臂反馈，紫色表示仅在训练时使用的奖励信号。">Figure 2 from the paper. Teal shows arm feedback and purple shows the training signal.</figcaption></figure>
+</section>
+<section class="block wrap" id="results">
+  <div class="eyebrow" data-zh="实验结果">Results</div>
+  <h2 data-zh="动态抓取成功率">Dynamic grasping success</h2>
+  <div class="tabs metrics">
+    <button data-mode="student" aria-pressed="true" data-zh="视觉学生策略">Visual student</button>
+    <button data-mode="teacher" aria-pressed="false" data-zh="特权教师策略">Privileged teacher</button>
+    <button data-mode="hardware" aria-pressed="false" data-zh="实机试验">Hardware</button>
+  </div>
+  <div class="chartLayout">
+    <div class="stat" aria-live="polite"><strong id="gain"></strong><p id="comparison"></p></div>
+    <div class="plot">
+      <div class="legend"><span data-zh="DQ-Net（基线）">DQ-Net</span><span data-zh="本文方法">Ours</span></div>
+      <div id="bars"></div>
+    </div>
+  </div>
+  <p class="note" id="context"></p>
+  <details><summary data-zh="查看完整仿真对照与消融实验数据">All simulation baselines and ablations</summary><div class="scroll"><table id="ablation"></table></div></details>
+  <details><summary data-zh="查看底层指令跟踪结果">Low-level command tracking</summary>
+    <p data-zh="在随机指令跟踪实验中，末端笛卡尔位置误差从 VBC（视觉全身控制）的 0.1293 米降至 0.0757 米，降低 41.45%。底盘高度不低于 0.26 米的控制步占比从 91.35% 提高到 99.80%（论文表 1）。">Under random commands, mean end-effector position error fell from 0.1293 m with VBC to 0.0757 m, a 41.45% reduction. The share of steps with base height at or above 0.26 m rose from 91.35% to 99.80% (Table 1).</p></details>
+</section>
+</main>
+<footer class="wrap"><span data-zh="感知机械臂的底盘策略">Informed Base</span><a href="#overview" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
+<dialog id="citeDialog" aria-labelledby="citeTitle">
+  <button class="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+  <h2 id="citeTitle" data-zh="引用论文">Cite the paper</h2>
+  <pre id="citation">@misc{li2026informingbasepolicymanipulator,
+  title={Informing the Base Policy with Manipulator State for Coordinated Quadrupedal Loco-Manipulation},
+  author={Siyuan Li and Qinqin Xiao and Zhiyong Lu and Xingyu Dai and Peng Liu},
+  year={2026},
+  eprint={2612.16279},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2612.16279},
+}</pre>
+  <div class="actions"><button id="copyBtn" class="btn primary"><svg><use href="#copy"/></svg><span data-zh="复制引用" aria-live="polite">Copy BibTeX</span></button>
+    <a href="downloads/citation.bib" download class="btn"><svg><use href="#download"/></svg><span data-zh="下载">Download</span></a></div>
+</dialog>
+</body>
+</html>
