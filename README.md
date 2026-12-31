@@ -24,7 +24,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | --- | --- |
 | `index.html`、`style.css`、`app.js` | 英文内容、响应式排版和视频播放器 |
 | `assets/architecture.png` | 论文图 2，展示机械臂状态反馈和训练奖励。点击可打开原图 |
-| `assets/table1-figure4.png`、`assets/table2.png` | 论文第 5 页的表 1 与图 4 合图、第 6 页的表 2。点击可打开原图。窄屏按原合图的列宽分开展示表 1 和图 4 |
+| `assets/table1-figure3.png`、`assets/table2.png` | 论文第 5 页的表 1 与图 3 合图、第 6 页的表 2。点击可打开原图。窄屏按原合图的列宽分开展示表 1 和图 3 |
 | `assets/` 中的其他页面资源 | 论文首页缩略图、代码仓库图标、预览图、Source Sans Pro（无衬线字体）及字体许可 |
 | `media/` | 5 段实机、15 段 B1 仿真、11 段 B2 仿真视频，按原文件编号命名。网页使用无声副本，保留原始播放速度 |
 | `media/clips.js` | 视频编号与时长（秒）。同一编号对应一段视频和一张封面 |
